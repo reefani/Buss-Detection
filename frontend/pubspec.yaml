@@ -43,12 +43,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+    
+
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -93,3 +96,8 @@ flutter:
   # see https://flutter.dev/to/font-from-package
   assets: #اضفتها عشان يتعرف على صور ملف الاستس الجديد الي اضفته عشان الصوره الي بثبتها لخلفية الواجهه الرئيسيه 
     - assets/ #اضفتها عشان يتعرف على صور ملف الاستس الجديد الي اضفته عشان الصوره الي بثبتها لخلفية الواجهه الرئيسيه 
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon.png"
+  remove_alpha_ios: true

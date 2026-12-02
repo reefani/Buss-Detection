@@ -11,7 +11,7 @@ from pathlib import Path
     
 # Initialize YOLO model
 BASE_DIR = Path(__file__).resolve().parent
-DEBUG_SAVE = False
+DEBUG_SAVE = True
 DEBUG_DIR = BASE_DIR / "debug_captures"
 if DEBUG_SAVE:
     DEBUG_DIR.mkdir(exist_ok=True)
