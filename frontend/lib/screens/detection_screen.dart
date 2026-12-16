@@ -264,7 +264,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           backgroundColor: const Color(0XFF00B001),
                           foregroundColor: Colors.black,
                           elevation: 20,
-                          shadowColor: Colors.black.withOpacity(0.6),
+                          shadowColor: Colors.black.withOpacity(0.9),
                         ),
 
                         child: const Text(
@@ -292,7 +292,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           backgroundColor: const Color(0XFF00B001),
                           foregroundColor: Colors.black,
                           elevation: 20,
-                          shadowColor: Colors.black.withOpacity(0.6),
+                          shadowColor: Colors.black.withOpacity(0.9),
                         ),
 
                         child: const Text(
