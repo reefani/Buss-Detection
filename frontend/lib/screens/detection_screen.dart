@@ -149,32 +149,46 @@ class _DetectionScreenState extends State<DetectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final topPadding = MediaQuery.of(context).padding.top;
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: SafeArea(
-        child: Column(
+      body: Column(
           children: [
+
             Container(
-              height: 90,
+              height: 115 + topPadding,
               width: double.infinity,
               alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding:  EdgeInsets.only(
+                top: topPadding,
+                left: 12,
+                right: 12,
+                ),
               color: const Color(0xFF303030),
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
+                  horizontal: 16,
+                  vertical: 14,
                 ),
                 decoration: BoxDecoration(
                   color: const Color(0xFF252525),
-                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.6),
+                      blurRadius: 12,
+                      spreadRadius: 2,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
                 ),
                 child: Text(
                   busMessage,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
               ),
@@ -215,16 +229,31 @@ class _DetectionScreenState extends State<DetectionScreen> {
 
               // Bottom buttons area
               Container(
-                height: 90,
+                height: 110 + bottomPadding,
                 width: double.infinity,
-                color: const Color(0xFF303030),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                padding: EdgeInsets.only(
+                  bottom: bottomPadding,
+                  left: 45,
+                  right: 45,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF303030),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.6),
+                      blurRadius: 12,
+                      spreadRadius: 2,
+                      offset: Offset(0, -5),
+                    ),
+                  ],
+                ),
+                child: Row(  
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Replay audio button - LEFT
                     SizedBox(
-                      width: 75,
-                      height: 75,
+                      width: 90,
+                      height: 90,
                       child: ElevatedButton(
                         onPressed: () {
                           _ttsService.replayLastRoute();
@@ -234,13 +263,14 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           padding: EdgeInsets.zero,
                           backgroundColor: const Color(0XFF00B001),
                           foregroundColor: Colors.black,
+                          shadowColor: Colors.black,
                         ),
 
                         child: const Text(
                           'إعاده',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -249,8 +279,8 @@ class _DetectionScreenState extends State<DetectionScreen> {
 
                     // Stop detection button - RIGHT
                     SizedBox(
-                      width: 75,
-                      height: 75,
+                      width: 90,
+                      height: 90,
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.pop(context);
@@ -260,13 +290,14 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           padding: EdgeInsets.zero,
                           backgroundColor: const Color(0XFF00B001),
                           foregroundColor: Colors.black,
+                          shadowColor: Colors.black,
                         ),
 
                         child: const Text(
                           'إنهاء',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -277,7 +308,6 @@ class _DetectionScreenState extends State<DetectionScreen> {
               ),
             ],
           ),
-        ),
-    );
+        );
   }
 }

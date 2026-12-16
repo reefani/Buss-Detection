@@ -11,7 +11,7 @@ class HomeScreen extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             height: double.infinity,
-            child: const ColoredBox(color: Color(0xFF999999)),
+            child: const ColoredBox(color: Color.fromARGB(255, 115, 115, 115)),
           ),
 
           Transform.translate(
