@@ -158,7 +158,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
           children: [
 
             Container(
-              height: 115 + topPadding,
+              height: 95 + topPadding,
               width: double.infinity,
               alignment: Alignment.center,
               padding:  EdgeInsets.only(
@@ -229,7 +229,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
 
               // Bottom buttons area
               Container(
-                height: 110 + bottomPadding,
+                height: 95 + bottomPadding,
                 width: double.infinity,
                 padding: EdgeInsets.only(
                   bottom: bottomPadding,
@@ -263,7 +263,8 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           padding: EdgeInsets.zero,
                           backgroundColor: const Color(0XFF00B001),
                           foregroundColor: Colors.black,
-                          shadowColor: Colors.black,
+                          elevation: 20,
+                          shadowColor: Colors.black.withOpacity(0.9),
                         ),
 
                         child: const Text(
@@ -290,7 +291,8 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           padding: EdgeInsets.zero,
                           backgroundColor: const Color(0XFF00B001),
                           foregroundColor: Colors.black,
-                          shadowColor: Colors.black,
+                          elevation: 20,
+                          shadowColor: Colors.black.withOpacity(0.9),
                         ),
 
                         child: const Text(
