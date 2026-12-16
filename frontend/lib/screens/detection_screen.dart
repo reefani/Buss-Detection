@@ -151,64 +151,44 @@ class _DetectionScreenState extends State<DetectionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: Center(
-        child: Container(
-          width: 320,
-          height: MediaQuery.of(context).size.height * 0.88,
-          constraints: const BoxConstraints(maxWidth: 380),
-          decoration: BoxDecoration(
-            color: const Color(0xFF303030),
-            borderRadius: BorderRadius.circular(25),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.25),
-                blurRadius: 15,
-                spreadRadius: 2,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              // Bus route message
-
-              Container(
-                height: 90,
-                width: double.infinity,
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                color: const Color(0xFF303030),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF252525),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    busMessage,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              height: 90,
+              width: double.infinity,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              color: const Color(0xFF303030),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
                 ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF252525),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  busMessage,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
               ),
-
+            ),
+            ),
+         
               // Live phone camera feed
               Expanded(
                 child: Container(
                   width: double.infinity,
                   color: Colors.black,
 
-                  child:
-                      _cameraController != null &&
-                          _cameraController!.value.isInitialized
+                  child:_cameraController != null &&
+                  _cameraController!.value.isInitialized
                       ? ClipRect(
                           child: SizedBox.expand(
                             child: FittedBox(
@@ -298,7 +278,6 @@ class _DetectionScreenState extends State<DetectionScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 }
